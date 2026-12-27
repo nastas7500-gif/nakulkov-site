@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Золотая книга</title>
+  <defs>
+    <linearGradient id="cover" x2="0" y2="1">
+      <stop stop-color="#234b3d"/>
+      <stop offset="1" stop-color="#0b211b"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".28" y2="1">
+      <stop stop-color="#fff0b5"/>
+      <stop offset="1" stop-color="#e6a543"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#cover)"/>
+  <path d="M7 21v26q13-1 25 5 12-6 25-5V21" fill="none" stroke="#e9b955" stroke-width="3.5" stroke-linejoin="round"/>
+  <path fill="url(#gold)" d="M11 13q10-1 19 5v28q-8-5-19-4zm42 0q-10-1-19 5v28q8-5 19-4z"/>
+  <path d="M42 14v15l3-3 3 2V13z" fill="#94601d"/>
+</svg>
