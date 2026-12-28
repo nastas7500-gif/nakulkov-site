@@ -4,14 +4,41 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <title>Николай Кульков — Онлайн-занятия (дополнительное образование)</title>
-<meta name="description" content="Индивидуальные онлайн-занятия по дополнительным общеразвивающим программам для взрослых. Оплата по согласованному заказу. ИП Кульков Николай Андреевич.">
+<meta name="description" content="Индивидуальные онлайн-занятия по дополнительным общеразвивающим программам для взрослых. Оплата по публичной оферте. ИП Кульков Николай Андреевич.">
 <link rel="icon" href="assets/favicon.svg?v=6" type="image/svg+xml">
-<link rel="stylesheet" href="assets/card.css">
+<link rel="stylesheet" href="assets/card.css?v=offer1">
 </head><body>
 <main><section>
 <h1>Николай Кульков</h1>
-<p>Индивидуальные онлайн-занятия · Дополнительное образование взрослых<br>Оплата по согласованному заказу</p>
-<a class="pay" href="https://paylink.tbank-online.com/42f316ec-f70b-48cf-8369-94cbed6857fd" rel="noreferrer" aria-label="Оплатить занятие через Т-Банк">Оплатить занятие</a>
+<p>Индивидуальные онлайн-занятия · Дополнительное образование взрослых</p>
+<label class="agree" id="panel"><input type="checkbox" autocomplete="off" id="agree" aria-describedby="hint"><span>Нажимая «Оплатить занятие», я принимаю условия <a href="oferta.html">Договора публичной оферты</a> (включая <a href="programs.html">программы обучения</a> и <a href="price.html">прайс-лист</a>) и подтверждаю ознакомление с <a href="privacy.html">обработкой персональных данных</a>.</span></label>
+<div id="hint" role="alert"></div>
+<noscript>Оплачивая занятие, вы подтверждаете полное согласие с условиями Договора публичной оферты. Для перехода к оплате включите JavaScript.</noscript>
+<a class="pay is-disabled" role="link" tabindex="0" aria-disabled="true" aria-describedby="hint" data-url="https://paylink.tbank-online.com/42f316ec-f70b-48cf-8369-94cbed6857fd" rel="noreferrer" aria-label="Оплатить занятие через Т-Банк">Оплатить занятие</a>
 <small>СБП и банковские карты &nbsp;·&nbsp; Т-Банк</small>
 </section></main>
-<footer><nav aria-label="Документы"><a href="oferta.html">Условия обучения и оплаты</a><a href="price.html">Прайс</a><a href="programs.html">Программы</a><a href="oferta.html#requisites">Реквизиты</a><a href="privacy.html">Персональные данные</a></nav><p>ИП Кульков Н. А. <span>·</span> ИНН 773390957962 <span>·</span> ОГРНИП 326760000060520</p></footer></body></html>
+<script>
+(()=>{
+ const box=document.querySelector('#agree'),pay=document.querySelector('.pay'),panel=document.querySelector('#panel'),hint=document.querySelector('#hint');
+ function update(){
+   pay.classList.toggle('is-disabled',!box.checked);
+   pay.setAttribute('aria-disabled',String(!box.checked));
+   if(box.checked)pay.href=pay.dataset.url;
+   else pay.removeAttribute('href');
+   panel.classList.remove('error');hint.textContent='';
+ }
+ function guard(e){
+   if(box.checked)return;
+   e.preventDefault();panel.classList.add('error');
+   hint.textContent='Отметьте согласие с договором публичной оферты, чтобы перейти к оплате';
+   box.focus();
+ }
+ box.addEventListener('change',update);
+ pay.addEventListener('click',guard);
+ pay.addEventListener('auxclick',guard);
+ pay.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')guard(e)});
+ window.addEventListener('pageshow',()=>{box.checked=false;update()});
+ update();
+})();
+</script>
+<footer><nav aria-label="Документы"><a href="oferta.html">Публичная оферта</a><a href="price.html">Прайс</a><a href="programs.html">Программы</a><a href="oferta.html#requisites">Реквизиты</a><a href="privacy.html">Персональные данные</a></nav><p>ИП Кульков Н. А. <span>·</span> ИНН 773390957962 <span>·</span> ОГРНИП 326760000060520</p></footer></body></html>
